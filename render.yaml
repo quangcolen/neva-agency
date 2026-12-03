@@ -1,0 +1,32 @@
+# Triển khai 1 cú bấm trên Render.com (Blueprint). Ổ đĩa /data giữ database và video.
+services:
+  - type: web
+    name: neva-agency
+    runtime: docker
+    plan: starter
+    healthCheckPath: /api/site-info
+    disk:
+      name: data
+      mountPath: /data
+      sizeGB: 5
+    envVars:
+      - key: JWT_SECRET
+        generateValue: true
+      - key: PAYMENT_WEBHOOK_KEY
+        generateValue: true
+      - key: SITE_NAME
+        value: NEVA AGENCY
+      - key: AI_PROVIDER
+        value: mock
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: BASE_URL
+        sync: false
+      - key: REPLICATE_API_TOKEN
+        sync: false
+      - key: BANK_BIN
+        sync: false
+      - key: BANK_ACCOUNT
+        sync: false
+      - key: BANK_ACCOUNT_NAME
+        sync: false
