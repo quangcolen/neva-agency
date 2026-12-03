@@ -1,0 +1,21 @@
+# Bản DEMO miễn phí trên Render (gói Free, không có ổ đĩa).
+# Lưu ý: dữ liệu (tài khoản, video) bị xoá mỗi khi máy chủ ngủ (sau ~15 phút không ai dùng) hoặc khởi động lại.
+# Khi dùng thật, chuyển Blueprint sang file render.yaml (gói Starter + ổ đĩa 5 GB).
+services:
+  - type: web
+    name: neva-agency-demo
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /api/site-info
+    envVars:
+      - key: JWT_SECRET
+        generateValue: true
+      - key: PAYMENT_WEBHOOK_KEY
+        generateValue: true
+      - key: SITE_NAME
+        value: NEVA AGENCY
+      - key: AI_PROVIDER
+        value: mock
+      - key: ADMIN_EMAIL
+        sync: false
